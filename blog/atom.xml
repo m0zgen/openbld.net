@@ -2,11 +2,53 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://openbld.net/blog/</id>
     <title>OpenBLD.net Blog</title>
-    <updated>2026-11-24T00:00:00.000Z</updated>
+    <updated>2026-12-03T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://openbld.net/blog/"/>
     <subtitle>OpenBLD.net news, DNS security notes, infrastructure updates, and real-world threat insights.</subtitle>
     <icon>https://openbld.net/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[↗ Ansible Vault in Five Minutes]]></title>
+        <id>https://openbld.net/blog/ansible-vault-in-five-minutes/</id>
+        <link href="https://openbld.net/blog/ansible-vault-in-five-minutes/"/>
+        <updated>2026-12-03T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A quick guide to using Ansible Vault for securing sensitive data in your automation workflows.]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="Ansible Vault in Five Minutes" src="https://openbld.net/assets/images/ansible-vault-in-five-minutes-fd1292b636551442b87d930f487fd1b1.webp" width="1250" height="680" class="img_tFOa"></p>
+<p>I use Ansible Vault to keep <a class="" href="https://openbld.net/blog/openbld-upgrade-benzine-infra-2026/">benZine</a> API tokens in an encrypted YAML file alongside my playbooks. Git stores the encrypted file, and Ansible unlocks it when I run a playbook with the vault password.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="update-an-existing-token">Update an existing token<a href="https://openbld.net/blog/ansible-vault-in-five-minutes/#update-an-existing-token" class="hash-link" aria-label="Direct link to Update an existing token" title="Direct link to Update an existing token" translate="no">​</a></h2>
+<p>From the ansible catalog, run:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ansible-vault edit vault/benzine-api-tokens.yml</span><br></div></code></pre></div></div>
+<p>Enter the vault password if prompted. Ansible opens a temporary plaintext copy in your editor. Change the token, save, and quit. Ansible encrypts the updated file again before writing it back.</p>
+<p>To choose the editor for this run:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">EDITOR=nano ansible-vault edit vault/benzine-api-tokens.yml</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="set-it-up-for-the-first-time">Set it up for the first time<a href="https://openbld.net/blog/ansible-vault-in-five-minutes/#set-it-up-for-the-first-time" class="hash-link" aria-label="Direct link to Set it up for the first time" title="Direct link to Set it up for the first time" translate="no">​</a></h2>
+<p>If the file doesn't exist yet, create it directly as an encrypted file:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">mkdir -p vault</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">ansible-vault create vault/benzine-api-tokens.yml</span><br></div></code></pre></div></div>
+<p>The file holds ordinary YAML variables. This example uses a placeholder token and an illustrative variable name:</p>
+<div class="language-yaml codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-yaml codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">benzine_api_token</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">"&lt;your-api-token&gt;"</span><br></div></code></pre></div></div>
+<p>If you already have a plaintext YAML file at that path, encrypt it in place:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ansible-vault encrypt vault/benzine-api-tokens.yml</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="load-the-tokens-in-a-playbook">Load the tokens in a playbook<a href="https://openbld.net/blog/ansible-vault-in-five-minutes/#load-the-tokens-in-a-playbook" class="hash-link" aria-label="Direct link to Load the tokens in a playbook" title="Direct link to Load the tokens in a playbook" translate="no">​</a></h2>
+<p>For a playbook at the repository root, add the vault file to the play's <code>vars_files</code>:</p>
+<div class="language-yaml codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-yaml codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> </span><span class="token key atrule">hosts</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> benzine</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">vars_files</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain"> vault/benzine</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">api</span><span class="token punctuation" style="color:rgb(248, 248, 242)">-</span><span class="token plain">tokens.yml</span><br></div></code></pre></div></div>
+<p>Use <code>{{ benzine_api_token }}</code> wherever the play needs the token. If the playbook is named <code>deploy.yml</code>, run:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ansible-playbook deploy.yml --ask-vault-pass</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="two-commands-worth-remembering">Two commands worth remembering<a href="https://openbld.net/blog/ansible-vault-in-five-minutes/#two-commands-worth-remembering" class="hash-link" aria-label="Direct link to Two commands worth remembering" title="Direct link to Two commands worth remembering" translate="no">​</a></h2>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>ansible-vault view vault/benzine-api-tokens.yml</code></td><td>Displays the decrypted YAML in your terminal.</td></tr><tr><td><code>ansible-vault rekey vault/benzine-api-tokens.yml</code></td><td>Changes the password used to encrypt the vault file.</td></tr></tbody></table>
+<p>Commit the encrypted YAML and keep the vault password outside the repository. Vault protects secrets at rest. Use <code>no_log: true</code> on tasks whose output could expose the token, and keep it out of debug output.</p>
+<ul>
+<li class=""><a href="https://docs.ansible.com/projects/ansible/latest/vault_guide/vault.html" target="_blank" rel="noopener noreferrer" class="">Ansible Vault documentation</a></li>
+</ul>]]></content>
+        <author>
+            <name>Yevgeniy Goncharov</name>
+            <uri>https://github.com/m0zgen</uri>
+        </author>
+        <category label="ansible" term="ansible"/>
+        <category label="vault" term="vault"/>
+        <category label="automation" term="automation"/>
+        <category label="cybersecurity" term="cybersecurity"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[⚡ OpenBLD.net: Accelerating the DNS Path]]></title>
         <id>https://openbld.net/blog/accelerating-the-dns-path/</id>
@@ -146,34 +188,6 @@
         </author>
         <category label="openbld" term="openbld"/>
         <category label="unihost.kz" term="unihost.kz"/>
-        <category label="2026" term="2026"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[↗ OpenBLD Updated DNS DoH/DoT Apple Profiles]]></title>
-        <id>https://openbld.net/blog/openbld-up-dns-doh-dot-apple-profiles/</id>
-        <link href="https://openbld.net/blog/openbld-up-dns-doh-dot-apple-profiles/"/>
-        <updated>2026-09-07T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[OpenBLD upgraded ADA and RIC Apple configuration profiles to v15.3, improving DNS-over-HTTPS and DNS-over-TLS support for iOS, iPadOS, and macOS devices.]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="OpenBLD Up DNS DoH/DoT Apple Profiles" src="https://openbld.net/assets/images/openbld-up-dns-doh-dot-apple-profiles-d179a90d4c0246988ddb977751457ab4.webp" width="1250" height="680" class="img_tFOa"></p>
-<p>New ADA and RIC Apple configuration profiles have been released, version <code>15.3</code>, improving DNS-over-HTTPS (DoH) and DNS-over-TLS (DoT) support for iOS, iPadOS, and macOS devices.</p>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="how-to-install-apple-dns-profiles">How to install Apple DNS profiles<a href="https://openbld.net/blog/openbld-up-dns-doh-dot-apple-profiles/#how-to-install-apple-dns-profiles" class="hash-link" aria-label="Direct link to How to install Apple DNS profiles" title="Direct link to How to install Apple DNS profiles" translate="no">​</a></h2>
-<p>Profiles tested and compatible with latest iOS, iPadOS, and macOS releases (tested on macOS Tahoe 26.5.2 and iOS 26.6.1).</p>
-<p>Follow instructions in the <a class="" href="https://openbld.net/docs/get-started/setup-mobile-devices/apple/">Apple Devices Setup Guide</a> to install the new profiles.</p>
-<h4 class="anchor anchorTargetStickyNavbar_m4Qy" id="updates">Updates<a href="https://openbld.net/blog/openbld-up-dns-doh-dot-apple-profiles/#updates" class="hash-link" aria-label="Direct link to Updates" title="Direct link to Updates" translate="no">​</a></h4>
-<ul>
-<li class="">Official <a href="https://t.me/openbld" target="_blank" rel="noopener noreferrer" class="">Telegram</a></li>
-</ul>]]></content>
-        <author>
-            <name>Yevgeniy Goncharov</name>
-            <uri>https://github.com/m0zgen</uri>
-        </author>
-        <category label="updates" term="updates"/>
-        <category label="apple" term="apple"/>
-        <category label="doh" term="doh"/>
-        <category label="dot" term="dot"/>
-        <category label="dns" term="dns"/>
-        <category label="profiles" term="profiles"/>
         <category label="2026" term="2026"/>
     </entry>
 </feed>
