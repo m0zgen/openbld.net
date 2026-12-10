@@ -4,10 +4,39 @@
         <title>OpenBLD.net Blog</title>
         <link>https://openbld.net/kz/blog/</link>
         <description>OpenBLD.net news, DNS security notes, infrastructure updates, and real-world threat insights.</description>
-        <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[🚀 Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly]]></title>
+            <link>https://openbld.net/kz/blog/openbld-atomic-hot-swap/</link>
+            <guid>https://openbld.net/kz/blog/openbld-atomic-hot-swap/</guid>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[How zBLD updates DNS allowlists and blocklists under live traffic using immutable rule snapshots.]]></description>
+            <content:encoded><![CDATA[<p><img decoding="async" loading="lazy" alt="Atomic Hot Swap in zBLD" src="https://openbld.net/kz/assets/images/openbld-atomic-hot-swap-394eb2360fb7305dd974b17068175789.webp" width="1250" height="680" class="img_tFOa"></p>
+<p>The latest release of zBLD, the DNS filtering engine behind OpenBLD.net and the DoNS enterprise platform, can update lists containing millions of domains while continuing to serve DNS traffic.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="one-consistent-snapshot-per-list">One consistent snapshot per list<a href="https://openbld.net/kz/blog/openbld-atomic-hot-swap/#one-consistent-snapshot-per-list" class="hash-link" aria-label="One consistent snapshot per list-ға тікелей сілтеме" title="One consistent snapshot per list-ға тікелей сілтеме" translate="no">​</a></h2>
+<p>zBLD builds exact domain rules, suffix rules such as <code>@example.com</code>, and regular expressions grouped by top-level domain into an immutable <code>RuleSet</code>. The allowlist and blocklist each have their own snapshot. Within a single check, zBLD reads all three rule types from the same version of that snapshot.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="build-in-the-background-publish-atomically">Build in the background, publish atomically<a href="https://openbld.net/kz/blog/openbld-atomic-hot-swap/#build-in-the-background-publish-atomically" class="hash-link" aria-label="Build in the background, publish atomically-ға тікелей сілтеме" title="Build in the background, publish atomically-ға тікелей сілтеме" translate="no">​</a></h2>
+<ol>
+<li class=""><strong>Download.</strong> zBLD fetches list files and <code>.bldz</code> feeds in parallel.</li>
+<li class=""><strong>Build.</strong> The loader assembles a new <code>RuleSet</code> in the background while DNS requests continue to use the active snapshot.</li>
+<li class=""><strong>Publish.</strong> <code>atomic.Pointer.Store</code> switches the active pointer to the new snapshot in one operation. Subsequent checks can use the new rules immediately, while checks already in progress can finish with the snapshot they loaded.</li>
+</ol>
+<p>When a successful reload removes a domain from every source that contained it, the rule disappears from the active snapshot without a service restart.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="keep-serving-through-failed-updates">Keep serving through failed updates<a href="https://openbld.net/kz/blog/openbld-atomic-hot-swap/#keep-serving-through-failed-updates" class="hash-link" aria-label="Keep serving through failed updates-ға тікелей сілтеме" title="Keep serving through failed updates-ға тікелей сілтеме" translate="no">​</a></h2>
+<p>If a periodic reload fails while downloading a source, reading a file, or decrypting a BLDZ feed, zBLD keeps serving requests with the active rules. It publishes the replacement only after the load completes successfully.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="allowlist-precedence-and-startup-warmup">Allowlist precedence and startup warmup<a href="https://openbld.net/kz/blog/openbld-atomic-hot-swap/#allowlist-precedence-and-startup-warmup" class="hash-link" aria-label="Allowlist precedence and startup warmup-ға тікелей сілтеме" title="Allowlist precedence and startup warmup-ға тікелей сілтеме" translate="no">​</a></h2>
+<p>Allowlist checks take precedence over blocklist checks. At startup, zBLD can load cached rules from disk before opening its listeners on ports <code>53</code>, <code>443</code>, and <code>853</code>.</p>
+<p>The release is rolling out across OpenBLD.net nodes and is included in the current DoNS build.</p>
+<p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content:encoded>
+            <category>openbld</category>
+            <category>zbld</category>
+            <category>dns</category>
+            <category>2026</category>
+        </item>
         <item>
             <title><![CDATA[↗ Ansible Vault in Five Minutes]]></title>
             <link>https://openbld.net/kz/blog/ansible-vault-in-five-minutes/</link>
@@ -87,7 +116,7 @@
 <p>If the output looks similar to the example below, the specific network interface settings (<code>Link 2</code>) are overriding your global settings due to the <code>+DefaultRoute</code> flag:</p>
 <div class="language-text codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-text codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">Global</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">         DNS Servers: 8.8.8.8</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">Link 2 (enp1s0)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">       DNS Servers: 192.168.1.1</span><br></div></code></pre></div></div>
 <p>Simply editing <code>/etc/systemd/resolved.conf</code> only updates the <code>Global</code> section, which does not stop the DHCP client from assigning the router's IP address directly to the network interface.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="solution-via-netplan">Solution via Netplan<a href="https://openbld.net/kz/blog/how-to-replace-dns-to-custom-ubuntu/#solution-via-netplan" class="hash-link" aria-label="Solution via Netplan-ға тікелей сілтеме" title="Solution via Netplan-ға тікелей сілтеме" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="solution-via-netplan">Solution via Netplan<a href="https://openbld.net/kz/blog/how-to-replace-dns-to-custom-ubuntu/#solution-via-netplan" class="hash-link" aria-label="Solution via Netplan-ға тікелей сілте�ме" title="Solution via Netplan-ға тікелей сілтеме" translate="no">​</a></h2>
 <p>To prevent the interface from accepting DNS settings from your router and enforce Cloudflare servers, you need to configure <strong>Netplan</strong>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_m4Qy" id="1-locate-the-configuration-file">1. Locate the configuration file<a href="https://openbld.net/kz/blog/how-to-replace-dns-to-custom-ubuntu/#1-locate-the-configuration-file" class="hash-link" aria-label="1. Locate the configuration file-ға тікелей сілтеме" title="1. Locate the configuration file-ға тікелей сілтеме" translate="no">​</a></h3>
 <p>Check the contents of the <code>/etc/netplan/</code> directory:</p>
@@ -148,27 +177,6 @@
 <div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">git add config.go main.go gateway_test.go</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">git commit -m "Allow HTTP and HTTPS list sources"</span><br></div></code></pre></div></div>
 <p>Done!</p>]]></content:encoded>
             <category>openbld</category>
-            <category>2026</category>
-        </item>
-        <item>
-            <title><![CDATA[🤝 OpenBLD and Unihost.kz 10y+ Stable Experience]]></title>
-            <link>https://openbld.net/kz/blog/openbld-and-unihost-kz-2026/</link>
-            <guid>https://openbld.net/kz/blog/openbld-and-unihost-kz-2026/</guid>
-            <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[OpenBLD and Sys-Adm.in have relied on infrastructure provided by Unihost.kz for over 10 years.]]></description>
-            <content:encoded><![CDATA[<p><img decoding="async" loading="lazy" alt="OpenBLD and Unihost.kz" src="https://openbld.net/kz/assets/images/openbld-and-unihost-kz-2026-2ba9d4d40563d17a264f4bd7a8df2efb.webp" width="1250" height="680" class="img_tFOa"></p>
-<p>For more than 10 years, OpenBLD and Sys-Adm.in have relied on infrastructure provided by Unihost.kz.</p>
-<!-- -->
-<p>This is the longest-running partnership in OpenBLD’s history. Reliable performance, high-quality network connectivity, and most importantly - the company’s generous, free-of-charge support helped make the launch of the public OpenBLD.net service possible.</p>
-<p>Several servers in Almaty have remained part of our infrastructure throughout this period, including a dedicated uptime monitoring node, supporting both our services and the wider OpenBLD ecosystem.</p>
-<p>More than a decade later, they are still doing their job.</p>
-<p>Thank you, Unihost.kz, for supporting OpenBLD and helping us keep the Internet a little safer 🚀</p>
-<h4 class="anchor anchorTargetStickyNavbar_m4Qy" id="updates">Updates<a href="https://openbld.net/kz/blog/openbld-and-unihost-kz-2026/#updates" class="hash-link" aria-label="Updates-ға тікелей сілтеме" title="Updates-ға тікелей сілтеме" translate="no">​</a></h4>
-<ul>
-<li class="">Official <a href="https://t.me/openbld" target="_blank" rel="noopener noreferrer" class="">Telegram</a></li>
-</ul>]]></content:encoded>
-            <category>openbld</category>
-            <category>unihost.kz</category>
             <category>2026</category>
         </item>
     </channel>
