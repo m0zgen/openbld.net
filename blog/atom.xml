@@ -2,11 +2,274 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://openbld.net/blog/</id>
     <title>OpenBLD.net Blog</title>
-    <updated>2026-12-10T00:00:00.000Z</updated>
+    <updated>2026-12-17T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://openbld.net/blog/"/>
     <subtitle>OpenBLD.net news, DNS security notes, infrastructure updates, and real-world threat insights.</subtitle>
     <icon>https://openbld.net/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[↗ D2: Diagrams as Code - Creating Architecture Diagrams from the Terminal]]></title>
+        <id>https://openbld.net/blog/d2-diagrams-as-code/</id>
+        <link href="https://openbld.net/blog/d2-diagrams-as-code/"/>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A practical guide to creating, styling, versioning, and exporting architecture diagrams using D2 directly from the terminal.]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="D2 Diagrams as Code" src="https://openbld.net/assets/images/d2-diagram-as-code-9e556e45f8f93d4f40566ddb5c359c89.webp" width="688" height="401" class="img_tFOa"></p>
+<p>Architecture diagrams are an important part of software engineering, infrastructure management, and technical documentation.</p>
+<p>However, manually maintaining diagrams can become time-consuming, especially when the underlying architecture is constantly evolving.</p>
+<p>D2 provides a different approach: describe your architecture in code and let the rendering engine generate the diagram.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="what-is-d2">What is D2?<a href="https://openbld.net/blog/d2-diagrams-as-code/#what-is-d2" class="hash-link" aria-label="Direct link to What is D2?" title="Direct link to What is D2?" translate="no">​</a></h2>
+<p><a href="https://d2lang.com/" target="_blank" rel="noopener noreferrer" class="">D2</a> is an open-source declarative diagramming language written in Go.</p>
+<p>Instead of manually positioning blocks and drawing connections, you describe components, relationships, containers, and styles in a text file.</p>
+<p>D2 takes care of rendering the diagram.</p>
+<p>This approach is commonly known as <strong>Diagrams as Code</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="why-diagrams-as-code">Why Diagrams as Code?<a href="https://openbld.net/blog/d2-diagrams-as-code/#why-diagrams-as-code" class="hash-link" aria-label="Direct link to Why Diagrams as Code?" title="Direct link to Why Diagrams as Code?" translate="no">​</a></h2>
+<p>For software engineers and infrastructure administrators, text-based diagrams offer several advantages:</p>
+<ul>
+<li class="">Architecture diagrams can be stored in Git.</li>
+<li class="">Changes can be reviewed alongside source code.</li>
+<li class="">Diagrams can be generated automatically.</li>
+<li class="">Styling can be reused across multiple diagrams.</li>
+<li class="">Documentation can evolve together with the software.</li>
+<li class="">Diagrams can be exported into different formats.</li>
+</ul>
+<p>Instead of maintaining separate graphical project files, architecture becomes another version-controlled part of the project.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="installing-d2">Installing D2<a href="https://openbld.net/blog/d2-diagrams-as-code/#installing-d2" class="hash-link" aria-label="Direct link to Installing D2" title="Direct link to Installing D2" translate="no">​</a></h2>
+<p>On macOS, D2 can be installed using Homebrew:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">brew install d2</span><br></div></code></pre></div></div>
+<p>Check the installed version:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 --version</span><br></div></code></pre></div></div>
+<p>For other operating systems, follow the official installation instructions:</p>
+<p><a href="https://d2lang.com/" target="_blank" rel="noopener noreferrer" class="">https://d2lang.com/</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="creating-your-first-diagram">Creating your first diagram<a href="https://openbld.net/blog/d2-diagrams-as-code/#creating-your-first-diagram" class="hash-link" aria-label="Direct link to Creating your first diagram" title="Direct link to Creating your first diagram" translate="no">​</a></h2>
+<p>Create a file named <code>architecture.d2</code>:</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">direction: down</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">client: "DNS Client"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">resolver: "DNS Resolver"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">upstream: "Upstream DNS"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">client -&gt; resolver</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">resolver -&gt; upstream</span><br></div></code></pre></div></div>
+<p>Generate an SVG image:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 architecture.d2 architecture.svg</span><br></div></code></pre></div></div>
+<p>Or export the diagram as PNG:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 architecture.d2 architecture.png</span><br></div></code></pre></div></div>
+<p>The diagram source remains a simple text file that can be edited with any text editor.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="containers-and-relationships">Containers and relationships<a href="https://openbld.net/blog/d2-diagrams-as-code/#containers-and-relationships" class="hash-link" aria-label="Direct link to Containers and relationships" title="Direct link to Containers and relationships" translate="no">​</a></h2>
+<p>D2 allows related components to be grouped into containers.</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">direction: down</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">client: "DoH / DoT Client"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">engine: "DNS Engine" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  router: "Policy Router"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  filter: "DNS Filtering"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  cache: "DNS Cache"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  router -&gt; filter</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  filter -&gt; cache</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">upstream: "Upstream DNS"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">client -&gt; engine.router</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">engine.cache -&gt; upstream</span><br></div></code></pre></div></div>
+<p>Containers are especially useful when describing applications, microservices, network infrastructure, and internal software architecture.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="adding-styles">Adding styles<a href="https://openbld.net/blog/d2-diagrams-as-code/#adding-styles" class="hash-link" aria-label="Direct link to Adding styles" title="Direct link to Adding styles" translate="no">​</a></h2>
+<p>Individual components can be customized using colors, borders, fonts, and dimensions.</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">engine: "DNS Security Engine" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  width: 320</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  height: 100</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  style: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    fill: "#071614"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    stroke: "#0D9488"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    stroke-width: 2</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    font-color: "#F1F5F9"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    font-size: 24</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    border-radius: 12</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  }</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div></code></pre></div></div>
+<p>Styles can also be organized into reusable classes.</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">classes: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  component: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    style: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      fill: "#111827"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      stroke: "#64748B"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      font-color: "#FFFFFF"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      border-radius: 12</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    }</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  }</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">resolver: "DNS Resolver" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  class: component</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">cache: "DNS Cache" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  class: component</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div></code></pre></div></div>
+<p>This helps maintain consistent visual styling across complex diagrams.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="creating-dark-diagrams">Creating dark diagrams<a href="https://openbld.net/blog/d2-diagrams-as-code/#creating-dark-diagrams" class="hash-link" aria-label="Direct link to Creating dark diagrams" title="Direct link to Creating dark diagrams" translate="no">​</a></h2>
+<p>D2 provides built-in themes, including dark themes.</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 --theme 200 architecture.d2 architecture.svg</span><br></div></code></pre></div></div>
+<p>A custom black canvas can also be defined directly in the diagram:</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">style.fill: "#000000"</span><br></div></code></pre></div></div>
+<p>Dark backgrounds work particularly well for technical presentations, architecture illustrations, and engineering blog posts.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="grid-layout">Grid Layout<a href="https://openbld.net/blog/d2-diagrams-as-code/#grid-layout" class="hash-link" aria-label="Direct link to Grid Layout" title="Direct link to Grid Layout" translate="no">​</a></h2>
+<p>Not every diagram needs explicit connections between components.</p>
+<p>Grid Layout is useful for creating symmetrical architecture diagrams, comparison layouts, and visual summaries.</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">grid-columns: 4</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">grid-gap: 20</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">ric: "RIC"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">hagezi: "HaGeZi"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">oisd: "OISD"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">usern: "userN"</span><br></div></code></pre></div></div>
+<p>This creates a row of four components without requiring individual connections.</p>
+<p>Nested grids can be used to construct more complex visual layouts.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="adding-a-diagram-title">Adding a diagram title<a href="https://openbld.net/blog/d2-diagrams-as-code/#adding-a-diagram-title" class="hash-link" aria-label="Direct link to Adding a diagram title" title="Direct link to Adding a diagram title" translate="no">​</a></h2>
+<p>A title can be positioned above the diagram using a text shape:</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">title: "DNS Architecture" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  shape: text</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  near: top-center</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  style: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    font-size: 42</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    bold: true</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    font-color: "#FFFFFF"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  }</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div></code></pre></div></div>
+<p>For grid-based layouts, transparent rectangles with centered labels are another useful approach.</p>
+<div class="language-d2 codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-d2 codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">heading: "DNS Architecture" {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  shape: rectangle</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  label.near: center-center</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  height: 65</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  style: {</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    fill: transparent</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    stroke-width: 0</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    font-size: 42</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    bold: true</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  }</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">}</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="watch-mode">Watch Mode<a href="https://openbld.net/blog/d2-diagrams-as-code/#watch-mode" class="hash-link" aria-label="Direct link to Watch Mode" title="Direct link to Watch Mode" translate="no">​</a></h2>
+<p>D2 provides a watch mode for interactive development.</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 --watch architecture.d2 architecture.svg</span><br></div></code></pre></div></div>
+<p>The diagram is automatically regenerated whenever the source file changes.</p>
+<p>This makes experimenting with architecture, colors, and layouts much more convenient.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="exporting-diagrams-for-documentation">Exporting diagrams for documentation<a href="https://openbld.net/blog/d2-diagrams-as-code/#exporting-diagrams-for-documentation" class="hash-link" aria-label="Direct link to Exporting diagrams for documentation" title="Direct link to Exporting diagrams for documentation" translate="no">​</a></h2>
+<p>SVG is a good choice for technical documentation because vector graphics remain sharp at different display sizes.</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 --theme 200 --pad 40 architecture.d2 architecture.svg</span><br></div></code></pre></div></div>
+<p>For presentations and social media, PNG is also useful:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">d2 --theme 200 --pad 40 --scale 2 architecture.d2 architecture.png</span><br></div></code></pre></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="exporting-to-webp">Exporting to WebP<a href="https://openbld.net/blog/d2-diagrams-as-code/#exporting-to-webp" class="hash-link" aria-label="Direct link to Exporting to WebP" title="Direct link to Exporting to WebP" translate="no">​</a></h2>
+<p>WebP is a convenient format for websites and blogs.</p>
+<p>Install the WebP command-line tools:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">brew install webp</span><br></div></code></pre></div></div>
+<p>Convert the generated PNG to lossless WebP:</p>
+<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">cwebp -lossless -z 9 architecture.png -o architecture.webp</span><br></div></code></pre></div></div>
+<p>For technical diagrams, lossless compression helps preserve small text, thin lines, and sharp edges.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="real-world-example-zbld-mpe">Real-world example: zBLD MPE<a href="https://openbld.net/blog/d2-diagrams-as-code/#real-world-example-zbld-mpe" class="hash-link" aria-label="Direct link to Real-world example: zBLD MPE" title="Direct link to Real-world example: zBLD MPE" translate="no">​</a></h2>
+<p>I recently used D2 to visualize the architectural evolution of zBLD, the DNS security engine behind OpenBLD.net.</p>
+<p>The diagram illustrates the transition from multiple independent DNS engine instances to a single Multi-Policy Engine (MPE).</p>
+<p><img decoding="async" loading="lazy" alt="zBLD Multi-Policy Engine Architecture" src="https://openbld.net/assets/images/openbld-mpe-0852eed8bf3099127d0437c90d442b47.webp" width="688" height="401" class="img_tFOa"></p>
+<p>The architecture includes:</p>
+<ul>
+<li class="">Multiple independent DNS policies.</li>
+<li class="">SNI-based policy routing.</li>
+<li class="">Isolated cache namespaces.</li>
+<li class="">Shared DNS infrastructure.</li>
+</ul>
+<p>The diagram source can evolve together with the architecture without requiring manual graphical redesign.</p>
+<p>Learn more about the experiment:</p>
+<p><a href="https://openbld.net/docs/category/experiments/" target="_blank" rel="noopener noreferrer" class="">https://openbld.net/docs/category/experiments/</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="keeping-architecture-in-git">Keeping architecture in Git<a href="https://openbld.net/blog/d2-diagrams-as-code/#keeping-architecture-in-git" class="hash-link" aria-label="Direct link to Keeping architecture in Git" title="Direct link to Keeping architecture in Git" translate="no">​</a></h2>
+<p>A simple project structure might look like this:</p>
+<div class="language-text codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-text codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">docs/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">└── architecture/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── dns-engine.d2</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── dns-engine.svg</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── mpe.d2</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    └── mpe.svg</span><br></div></code></pre></div></div>
+<p>The <code>.d2</code> files become the source of truth for the diagrams.</p>
+<p>Generated images can be published with the documentation or regenerated as part of a CI/CD workflow.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="conclusion">Conclusion<a href="https://openbld.net/blog/d2-diagrams-as-code/#conclusion" class="hash-link" aria-label="Direct link to Conclusion" title="Direct link to Conclusion" translate="no">​</a></h2>
+<p>D2 makes architecture documentation part of the engineering workflow.</p>
+<p>Describe the system, commit the source, render the diagram, and update it as the architecture evolves.</p>
+<p>For infrastructure engineers, system administrators, DevOps specialists, and software developers, this is a practical alternative to manually maintaining graphical diagrams.</p>
+<p><strong>Describe. Version. Render. Repeat.</strong></p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="useful-links">Useful links<a href="https://openbld.net/blog/d2-diagrams-as-code/#useful-links" class="hash-link" aria-label="Direct link to Useful links" title="Direct link to Useful links" translate="no">​</a></h2>
+<ul>
+<li class=""><a href="https://d2lang.com/" target="_blank" rel="noopener noreferrer" class="">D2 Official Website</a></li>
+<li class=""><a href="https://github.com/terrastruct/d2" target="_blank" rel="noopener noreferrer" class="">D2 GitHub Repository</a></li>
+<li class=""><a href="https://d2lang.com/tour/" target="_blank" rel="noopener noreferrer" class="">D2 Documentation</a></li>
+<li class=""><a href="https://play.d2lang.com/" target="_blank" rel="noopener noreferrer" class="">D2 Playground</a></li>
+<li class=""><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">OpenBLD.net</a></li>
+</ul>]]></content>
+        <author>
+            <name>Yevgeniy Goncharov</name>
+            <uri>https://github.com/m0zgen</uri>
+        </author>
+        <category label="d2" term="d2"/>
+        <category label="devops" term="devops"/>
+        <category label="sysadmin" term="sysadmin"/>
+        <category label="architecture" term="architecture"/>
+        <category label="2026" term="2026"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[🚀 OpenBLD.net: One DNS Engine — Multiple Independent Policies]]></title>
+        <id>https://openbld.net/blog/openbld-mpe-engine/</id>
+        <link href="https://openbld.net/blog/openbld-mpe-engine/"/>
+        <updated>2026-12-17T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Introducing the zBLD Multi-Policy Engine (MPE), a new DNS security architecture with independent filtering policies, isolated caches, atomic rule updates, and shared infrastructure.]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="zBLD Multi-Policy Engine Architecture" src="https://openbld.net/assets/images/openbld-mpe-0852eed8bf3099127d0437c90d442b47.webp" width="688" height="401" class="img_tFOa"></p>
+<p>Introducing <strong>zBLD MPE (Multi-Policy Engine)</strong> — the next architectural milestone of OpenBLD.net.</p>
+<p>Independent filtering policies, isolated caches, atomic rule updates, and shared DNS infrastructure — all within a single DNS engine.</p>
+<p>Pre-production tests have passed successfully. Production migration is scheduled for next week.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="the-evolution-of-zbld">The evolution of zBLD<a href="https://openbld.net/blog/openbld-mpe-engine/#the-evolution-of-zbld" class="hash-link" aria-label="Direct link to The evolution of zBLD" title="Direct link to The evolution of zBLD" translate="no">​</a></h2>
+<p>Over the past few years, zBLD, the DNS security engine behind OpenBLD.net and the DoNS enterprise platform, has evolved significantly.</p>
+<p>Its development has focused on several fundamental areas:</p>
+<ul>
+<li class="">High-performance DNS processing.</li>
+<li class="">Efficient domain filtering.</li>
+<li class="">Dynamic rule management.</li>
+<li class="">Atomic RuleSet updates.</li>
+<li class="">Infrastructure reliability.</li>
+<li class="">Preventive cybersecurity.</li>
+</ul>
+<p>The next step is to bring multiple independent filtering policies together within a single engine.</p>
+<p>This is where the Multi-Policy Engine comes in.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="from-multiple-instances-to-a-single-engine">From multiple instances to a single engine<a href="https://openbld.net/blog/openbld-mpe-engine/#from-multiple-instances-to-a-single-engine" class="hash-link" aria-label="Direct link to From multiple instances to a single engine" title="Direct link to From multiple instances to a single engine" translate="no">​</a></h2>
+<p>Traditionally, independent DNS filtering policies may require separate DNS engine instances.</p>
+<p>Each instance maintains its own filtering rules, cache, configuration, and runtime resources.</p>
+<p>As the number of policies grows, this architecture becomes more complex to maintain.</p>
+<p>MPE introduces a different approach:</p>
+<ul>
+<li class="">One DNS engine.</li>
+<li class="">Multiple independent filtering policies.</li>
+<li class="">Isolated policy contexts.</li>
+<li class="">Shared DNS infrastructure.</li>
+</ul>
+<p>Instead of deploying a separate zBLD process for every filtering profile, multiple policies can coexist within a single process.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="sni-based-policy-routing">SNI-based policy routing<a href="https://openbld.net/blog/openbld-mpe-engine/#sni-based-policy-routing" class="hash-link" aria-label="Direct link to SNI-based policy routing" title="Direct link to SNI-based policy routing" translate="no">​</a></h2>
+<p>MPE uses TLS Server Name Indication (SNI) to associate encrypted DNS traffic with the corresponding policy.</p>
+<p>Different DNS endpoints can therefore be served by the same zBLD instance while applying different filtering rules.</p>
+<p>This architecture supports:</p>
+<ul>
+<li class="">DNS over HTTPS (DoH).</li>
+<li class="">DNS over TLS (DoT).</li>
+</ul>
+<p>The policy router determines the appropriate filtering context for incoming requests.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="extend-and-replace">Extend and Replace<a href="https://openbld.net/blog/openbld-mpe-engine/#extend-and-replace" class="hash-link" aria-label="Direct link to Extend and Replace" title="Direct link to Extend and Replace" translate="no">​</a></h2>
+<p>Not every DNS filtering policy needs to operate in the same way.</p>
+<p>MPE introduces two policy modes:</p>
+<table><thead><tr><th>Mode</th><th>Description</th></tr></thead><tbody><tr><td>Extend</td><td>Extends the base filtering policy with additional policy-specific rules.</td></tr><tr><td>Replace</td><td>Uses an independent filtering policy instead of the base filtering policy.</td></tr></tbody></table>
+<p>The Extend mode allows policies to build upon existing filtering rules.</p>
+<p>The Replace mode enables alternative filtering configurations with independent rule sets.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="policy-and-cache-isolation">Policy and cache isolation<a href="https://openbld.net/blog/openbld-mpe-engine/#policy-and-cache-isolation" class="hash-link" aria-label="Direct link to Policy and cache isolation" title="Direct link to Policy and cache isolation" translate="no">​</a></h2>
+<p>Running multiple policies within a shared process introduces an important architectural requirement: policy isolation.</p>
+<p>A filtering decision made under one policy must not unintentionally affect another policy.</p>
+<p>MPE addresses this through policy-specific rule contexts and isolated cache namespaces.</p>
+<p>This allows different policies to produce different filtering results for the same domain while sharing the underlying DNS engine.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="atomic-ruleset-updates">Atomic RuleSet updates<a href="https://openbld.net/blog/openbld-mpe-engine/#atomic-ruleset-updates" class="hash-link" aria-label="Direct link to Atomic RuleSet updates" title="Direct link to Atomic RuleSet updates" translate="no">​</a></h2>
+<p>MPE builds upon the existing atomic RuleSet architecture of zBLD.</p>
+<p>Filtering rules are organized into immutable snapshots that can be replaced atomically.</p>
+<p>New rules can be prepared in the background while DNS traffic continues to use the active snapshot.</p>
+<p>Once the replacement is ready, it can be published without restarting the DNS engine.</p>
+<p>This architecture supports dynamic policy management and Hot-Reload of filtering lists.</p>
+<p>Read more about the underlying technology:</p>
+<p><a class="" href="https://openbld.net/blog/openbld-atomic-hot-swap/">Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="experimental-policies">Experimental policies<a href="https://openbld.net/blog/openbld-mpe-engine/#experimental-policies" class="hash-link" aria-label="Direct link to Experimental policies" title="Direct link to Experimental policies" translate="no">​</a></h2>
+<p>The initial pre-production environment includes several filtering configurations.</p>
+<table><thead><tr><th>Policy</th><th>Mode</th></tr></thead><tbody><tr><td>RIC</td><td>Extend</td></tr><tr><td>HaGeZi</td><td>Replace</td></tr><tr><td>OISD</td><td>Replace</td></tr></tbody></table>
+<p>These policies are being evaluated within the same zBLD engine.</p>
+<p>The architecture is also designed to provide a foundation for additional system policies and individual user policies.</p>
+<p>HaGeZi and OISD are independent filtering projects maintained by their respective authors.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="infrastructure-consolidation">Infrastructure consolidation<a href="https://openbld.net/blog/openbld-mpe-engine/#infrastructure-consolidation" class="hash-link" aria-label="Direct link to Infrastructure consolidation" title="Direct link to Infrastructure consolidation" translate="no">​</a></h2>
+<p>One of the main engineering objectives of MPE is infrastructure consolidation.</p>
+<p>Moving from multiple independent DNS engine instances to a shared process is expected to provide several operational benefits:</p>
+<ul>
+<li class="">Reduced duplication of runtime resources.</li>
+<li class="">More efficient memory utilization.</li>
+<li class="">Fewer service instances.</li>
+<li class="">Simplified deployment and maintenance.</li>
+<li class="">More flexible policy management.</li>
+</ul>
+<p>However, actual resource savings and performance improvements must be measured under real production traffic.</p>
+<p>The upcoming migration will provide an opportunity to evaluate these results.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="pre-production-validation">Pre-production validation<a href="https://openbld.net/blog/openbld-mpe-engine/#pre-production-validation" class="hash-link" aria-label="Direct link to Pre-production validation" title="Direct link to Pre-production validation" translate="no">​</a></h2>
+<p>The initial pre-production testing phase has been completed successfully.</p>
+<p>The following areas have been validated:</p>
+<ul>
+<li class="">SNI-based endpoint routing.</li>
+<li class="">Extend and Replace policy modes.</li>
+<li class="">Policy isolation.</li>
+<li class="">Cache namespace isolation.</li>
+<li class="">Dynamic rule updates.</li>
+<li class="">Local and remote filtering lists.</li>
+<li class="">Hot-Reload without restarting the DNS engine.</li>
+</ul>
+<p>The next step is production migration and evaluation under real-world DNS traffic.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="beyond-public-dns-profiles">Beyond public DNS profiles<a href="https://openbld.net/blog/openbld-mpe-engine/#beyond-public-dns-profiles" class="hash-link" aria-label="Direct link to Beyond public DNS profiles" title="Direct link to Beyond public DNS profiles" translate="no">​</a></h2>
+<p>MPE is not limited to the current public DNS filtering profiles of OpenBLD.net.</p>
+<p>The architecture provides a foundation for further development in several areas:</p>
+<ul>
+<li class="">Additional public DNS profiles.</li>
+<li class="">Individual DNS filtering policies.</li>
+<li class="">Corporate DNS security.</li>
+<li class="">Policy-specific analytics.</li>
+<li class="">Multi-tenant DNS security environments.</li>
+</ul>
+<p>These capabilities represent future development directions rather than a claim that all of them are already publicly available.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="whats-next">What's next?<a href="https://openbld.net/blog/openbld-mpe-engine/#whats-next" class="hash-link" aria-label="Direct link to What's next?" title="Direct link to What's next?" translate="no">​</a></h2>
+<p>Production migration is scheduled for the week of December 21, 2026.</p>
+<p>Following the migration, the focus will be on:</p>
+<ul>
+<li class="">Infrastructure stability.</li>
+<li class="">DNS processing latency.</li>
+<li class="">Memory and CPU utilization.</li>
+<li class="">Policy isolation under production traffic.</li>
+<li class="">Operational reliability.</li>
+</ul>
+<p>The results will help determine the next stages of MPE development.</p>
+<p>If you experience any issues during or after the migration, please feel free to reach out.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="technology-details">Technology details<a href="https://openbld.net/blog/openbld-mpe-engine/#technology-details" class="hash-link" aria-label="Direct link to Technology details" title="Direct link to Technology details" translate="no">​</a></h2>
+<p>MPE is currently documented in the Experiments section of OpenBLD.net:</p>
+<p><a href="https://openbld.net/docs/category/experiments/" target="_blank" rel="noopener noreferrer" class="">OpenBLD.net — Experiments</a></p>
+<hr>
+<p><strong>One DNS Engine. Multiple Independent Policies. Shared Infrastructure.</strong></p>
+<p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content>
+        <author>
+            <name>Yevgeniy Goncharov</name>
+            <uri>https://github.com/m0zgen</uri>
+        </author>
+        <category label="openbld" term="openbld"/>
+        <category label="zbld" term="zbld"/>
+        <category label="mpe" term="mpe"/>
+        <category label="dns" term="dns"/>
+        <category label="cybersecurity" term="cybersecurity"/>
+        <category label="2026" term="2026"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[🚀 Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly]]></title>
         <id>https://openbld.net/blog/openbld-atomic-hot-swap/</id>
@@ -111,91 +374,5 @@
         <category label="golang" term="golang"/>
         <category label="engineering" term="engineering"/>
         <category label="cybersecurity" term="cybersecurity"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[↗ How to Replace Local DNS in Ubuntu]]></title>
-        <id>https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/</id>
-        <link href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/"/>
-        <updated>2026-11-23T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Step-by-step guide on disabling router DHCP DNS and configuring Cloudflare DNS (1.1.1.1) in modern Ubuntu/Debian distributions.]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="How to Replace Local DNS in Ubuntu" src="https://openbld.net/assets/images/how-to-replace-dns-to-custom-ubuntu-281ee484284b006f12fa0a1e232fb007.webp" width="1250" height="680" class="img_tFOa"></p>
-<p>In modern Ubuntu distributions (20.04, 22.04, 24.04), domain name resolution is handled by <code>systemd-resolved</code>. A common issue occurs when you configure a public DNS (such as Cloudflare's <code>1.1.1.1</code>), yet the system continues to use the local router's DNS (<code>192.168.x.x</code>) obtained via DHCP.</p>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="what-is-the-issue">What is the issue?<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#what-is-the-issue" class="hash-link" aria-label="Direct link to What is the issue?" title="Direct link to What is the issue?" translate="no">​</a></h2>
-<p>You can check your current DNS servers using the following command:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">resolvectl status</span><br></div></code></pre></div></div>
-<p>If the output looks similar to the example below, the specific network interface settings (<code>Link 2</code>) are overriding your global settings due to the <code>+DefaultRoute</code> flag:</p>
-<div class="language-text codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-text codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">Global</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">         DNS Servers: 8.8.8.8</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">Link 2 (enp1s0)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">       DNS Servers: 192.168.1.1</span><br></div></code></pre></div></div>
-<p>Simply editing <code>/etc/systemd/resolved.conf</code> only updates the <code>Global</code> section, which does not stop the DHCP client from assigning the router's IP address directly to the network interface.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="solution-via-netplan">Solution via Netplan<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#solution-via-netplan" class="hash-link" aria-label="Direct link to Solution via Netplan" title="Direct link to Solution via Netplan" translate="no">​</a></h2>
-<p>To prevent the interface from accepting DNS settings from your router and enforce Cloudflare servers, you need to configure <strong>Netplan</strong>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_m4Qy" id="1-locate-the-configuration-file">1. Locate the configuration file<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#1-locate-the-configuration-file" class="hash-link" aria-label="Direct link to 1. Locate the configuration file" title="Direct link to 1. Locate the configuration file" translate="no">​</a></h3>
-<p>Check the contents of the <code>/etc/netplan/</code> directory:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">ls -la /etc/netplan/</span><br></div></code></pre></div></div>
-<p>Typically, you will find a file named <code>00-installer-config.yaml</code> or <code>50-cloud-init.yaml</code>.</p>
-<div class="theme-admonition theme-admonition-caution admonition_mJjN alert alert--warning"><div class="admonitionHeading_On4P"><span class="admonitionIcon_KDIQ"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Attention</div><div class="admonitionContent_oNyG"><p>If there are multiple <code>.yaml</code> files in the directory, edit the last one alphabetically, as it holds the highest priority and overrides the previous ones.</p></div></div>
-<h3 class="anchor anchorTargetStickyNavbar_m4Qy" id="2-edit-the-configuration">2. Edit the configuration<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#2-edit-the-configuration" class="hash-link" aria-label="Direct link to 2. Edit the configuration" title="Direct link to 2. Edit the configuration" translate="no">​</a></h3>
-<p>Open the file in a text editor (replace with your actual filename):</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">sudo nano /etc/netplan/00-installer-config.yaml</span><br></div></code></pre></div></div>
-<p>Add the <code>use-dns: false</code> directive under <code>dhcp4-overrides</code> and specify Cloudflare's addresses in <code>nameservers</code> (make sure to use spaces for indentation, as tabs are invalid in YAML):</p>
-<div class="language-yaml codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-yaml codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token key atrule">network</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">version</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token number">2</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token key atrule">ethernets</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token key atrule">enp1s0</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token comment" style="color:rgb(98, 114, 164)"># Replace with your interface name from resolvectl status</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token key atrule">dhcp4</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token boolean important">true</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token key atrule">dhcp4-overrides</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">        </span><span class="token key atrule">use-dns</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token boolean important">false</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">      </span><span class="token key atrule">nameservers</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">        </span><span class="token key atrule">addresses</span><span class="token punctuation" style="color:rgb(248, 248, 242)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">[</span><span class="token plain">1.1.1.1</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> 1.0.0.1</span><span class="token punctuation" style="color:rgb(248, 248, 242)">]</span><br></div></code></pre></div></div>
-<h3 class="anchor anchorTargetStickyNavbar_m4Qy" id="3-apply-the-changes">3. Apply the changes<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#3-apply-the-changes" class="hash-link" aria-label="Direct link to 3. Apply the changes" title="Direct link to 3. Apply the changes" translate="no">​</a></h3>
-<p>Validate the syntax and apply the new configuration:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">sudo netplan apply</span><br></div></code></pre></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="if-using-networkmanager">If Using NetworkManager<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#if-using-networkmanager" class="hash-link" aria-label="Direct link to If Using NetworkManager" title="Direct link to If Using NetworkManager" translate="no">​</a></h2>
-<p>On Ubuntu Desktop or certain cloud images, Netplan might delegate network management to <code>NetworkManager</code> (<code>renderer: NetworkManager</code>). If the local DNS persists after running <code>netplan apply</code>, configure the interface directly via <code>nmcli</code>:</p>
-<ol>
-<li class="">
-<p>Find the name of your active connection:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">nmcli con show</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Disable automatic DNS and set Cloudflare (replace <code>"Wired connection 1"</code> with your connection name):</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">sudo nmcli con mod "Wired connection 1" ipv4.ignore-auto-dns yes</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">sudo nmcli con mod "Wired connection 1" ipv4.dns "1.1.1.1 1.0.0.1"</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">sudo nmcli con up "Wired connection 1"</span><br></div></code></pre></div></div>
-</li>
-</ol>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="verify-the-result">Verify the Result<a href="https://openbld.net/blog/how-to-replace-dns-to-custom-ubuntu/#verify-the-result" class="hash-link" aria-label="Direct link to Verify the Result" title="Direct link to Verify the Result" translate="no">​</a></h2>
-<p>Confirm that the local router's IP is gone and Cloudflare's servers are active on the interface:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">resolvectl status enp1s0</span><br></div></code></pre></div></div>
-<p>Expected output:</p>
-<div class="language-text codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-text codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">Link 2 (enp1s0)</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    Current Scopes: DNS</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">Current DNS Server: 1.1.1.1</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">       DNS Servers: 1.1.1.1 1.0.0.1</span><br></div></code></pre></div></div>
-<div class="theme-admonition theme-admonition-tip admonition_mJjN alert alert--success"><div class="admonitionHeading_On4P"><span class="admonitionIcon_KDIQ"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Tip</div><div class="admonitionContent_oNyG"><p>If you previously added other DNS servers to <code>/etc/systemd/resolved.conf</code> (e.g., <code>8.8.8.8</code>), comment them out and run <code>sudo systemctl restart systemd-resolved</code> to keep the <code>Global</code> section clean.</p></div></div>]]></content>
-        <author>
-            <name>Yevgeniy Goncharov</name>
-            <uri>https://github.com/m0zgen</uri>
-        </author>
-        <category label="linux" term="linux"/>
-        <category label="ubuntu" term="ubuntu"/>
-        <category label="networking" term="networking"/>
-        <category label="dns" term="dns"/>
-        <category label="netplan" term="netplan"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[↗ Apply Git Path to Own Project]]></title>
-        <id>https://openbld.net/blog/how-to-apply-git-path/</id>
-        <link href="https://openbld.net/blog/how-to-apply-git-path/"/>
-        <updated>2026-10-28T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[A guide on how to apply a Git path in your projects.]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="How to Apply Git Path" src="https://openbld.net/assets/images/how-to-apply-git-patch-eb99fe0a3ed5a3493530c0302a087166.webp" width="1250" height="680" class="img_tFOa"></p>
-<p>Patch files has <code>.patch</code> extension and are used to distribute changes to source code. They can be applied to a Git repository using the <code>git apply</code> command.</p>
-<!-- -->
-<p>As example I has <code>v0.2.4-http-sources.patch</code> file and want to apply it to my local repository.</p>
-<p>Go to the repository directory and check the status of the repository:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">cd /path/to/benzine-gateway</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">git status --short</span><br></div></code></pre></div></div>
-<p>If the repository is clean, you can apply the patch, but first check what changes will be applied:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">git apply --check /path/to/v0.2.4-http-sources.patch</span><br></div></code></pre></div></div>
-<p>If the check is successful, you can apply the patch:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">git apply /path/to/v0.2.4-http-sources.patch</span><br></div></code></pre></div></div>
-<p>After applying the patch, you can check the status of the repository again to see the changes:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">git diff</span><br></div></code></pre></div></div>
-<p>Add the changes to the staging area and commit them:</p>
-<div class="language-bash codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-bash codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">git add config.go main.go gateway_test.go</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">git commit -m "Allow HTTP and HTTPS list sources"</span><br></div></code></pre></div></div>
-<p>Done!</p>]]></content>
-        <author>
-            <name>Yevgeniy Goncharov</name>
-            <uri>https://github.com/m0zgen</uri>
-        </author>
-        <category label="openbld" term="openbld"/>
-        <category label="2026" term="2026"/>
     </entry>
 </feed>
