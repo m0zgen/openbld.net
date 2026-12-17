@@ -71,7 +71,9 @@
 <p>Once the replacement is ready, it can be published without restarting the DNS engine.</p>
 <p>This architecture supports dynamic policy management and Hot-Reload of filtering lists.</p>
 <p>Read more about the underlying technology:</p>
-<p><a class="" href="https://openbld.net/blog/openbld-atomic-hot-swap/">Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly</a></p>
+<ul>
+<li class=""><a class="" href="https://openbld.net/blog/openbld-atomic-hot-swap/">Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly</a></li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="experimental-policies">Experimental policies<a href="https://openbld.net/blog/openbld-mpe-engine/#experimental-policies" class="hash-link" aria-label="Direct link to Experimental policies" title="Direct link to Experimental policies" translate="no">​</a></h2>
 <p>The initial pre-production environment includes several filtering configurations.</p>
 <table><thead><tr><th>Policy</th><th>Mode</th></tr></thead><tbody><tr><td>RIC</td><td>Extend</td></tr><tr><td>HaGeZi</td><td>Replace</td></tr><tr><td>OISD</td><td>Replace</td></tr></tbody></table>
@@ -128,7 +130,9 @@
 <p>If you experience any issues during or after the migration, please feel free to reach out.</p>
 <h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="technology-details">Technology details<a href="https://openbld.net/blog/openbld-mpe-engine/#technology-details" class="hash-link" aria-label="Direct link to Technology details" title="Direct link to Technology details" translate="no">​</a></h2>
 <p>MPE is currently documented in the Experiments section of OpenBLD.net:</p>
-<p><a class="" href="https://openbld.net/docs/category/experiments/">OpenBLD.net — Experiments</a></p>
+<ul>
+<li class=""><a class="" href="https://openbld.net/docs/category/experiments/">OpenBLD.net - Experiments</a></li>
+</ul>
 <hr>
 <p><strong>One DNS Engine. Multiple Independent Policies. Shared Infrastructure.</strong></p>
 <p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content:encoded>
@@ -239,7 +243,9 @@
 </ul>
 <p>The diagram source can evolve together with the architecture without requiring manual graphical redesign.</p>
 <p>Learn more about the experiment:</p>
-<p><a href="https://openbld.net/docs/category/experiments/" target="_blank" rel="noopener noreferrer" class="">https://openbld.net/docs/category/experiments/</a></p>
+<ul>
+<li class=""><a class="" href="https://openbld.net/docs/category/experiments/">OpenBLD.net - Experiments</a></li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="keeping-architecture-in-git">Keeping architecture in Git<a href="https://openbld.net/blog/d2-diagrams-as-code/#keeping-architecture-in-git" class="hash-link" aria-label="Direct link to Keeping architecture in Git" title="Direct link to Keeping architecture in Git" translate="no">​</a></h2>
 <p>A simple project structure might look like this:</p>
 <div class="language-text codeBlockContainer_hvY0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_g14S"><pre tabindex="0" class="prism-code language-text codeBlock_EGYB thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_WNl5"><div class="token-line" style="color:#F8F8F2"><span class="token plain">docs/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">└── architecture/</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── dns-engine.d2</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── dns-engine.svg</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    ├── mpe.d2</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    └── mpe.svg</span><br></div></code></pre></div></div>
