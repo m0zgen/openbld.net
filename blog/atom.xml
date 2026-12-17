@@ -2,11 +2,147 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://openbld.net/blog/</id>
     <title>OpenBLD.net Blog</title>
-    <updated>2026-12-17T00:00:00.000Z</updated>
+    <updated>2026-12-18T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://openbld.net/blog/"/>
     <subtitle>OpenBLD.net news, DNS security notes, infrastructure updates, and real-world threat insights.</subtitle>
     <icon>https://openbld.net/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[🚀 OpenBLD.net: One DNS Engine - Multiple Independent Policies]]></title>
+        <id>https://openbld.net/blog/openbld-mpe-engine/</id>
+        <link href="https://openbld.net/blog/openbld-mpe-engine/"/>
+        <updated>2026-12-18T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Introducing the zBLD Multi-Policy Engine (MPE), a new DNS security architecture with independent filtering policies, isolated caches, atomic rule updates, and shared infrastructure.]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="zBLD Multi-Policy Engine Architecture" src="https://openbld.net/assets/images/openbld-mpe-0852eed8bf3099127d0437c90d442b47.webp" width="688" height="401" class="img_tFOa"></p>
+<p>Introducing <strong>zBLD MPE (Multi-Policy Engine)</strong> — the next architectural milestone of OpenBLD.net.</p>
+<p>Independent filtering policies, isolated caches, atomic rule updates, and shared DNS infrastructure — all within a single DNS engine.</p>
+<p>Pre-production tests have passed successfully. Production migration is scheduled for next week.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="the-evolution-of-zbld">The evolution of zBLD<a href="https://openbld.net/blog/openbld-mpe-engine/#the-evolution-of-zbld" class="hash-link" aria-label="Direct link to The evolution of zBLD" title="Direct link to The evolution of zBLD" translate="no">​</a></h2>
+<p>Over the past few years, zBLD, the DNS security engine behind OpenBLD.net and the DoNS enterprise platform, has evolved significantly.</p>
+<p>Its development has focused on several fundamental areas:</p>
+<ul>
+<li class="">High-performance DNS processing.</li>
+<li class="">Efficient domain filtering.</li>
+<li class="">Dynamic rule management.</li>
+<li class="">Atomic RuleSet updates.</li>
+<li class="">Infrastructure reliability.</li>
+<li class="">Preventive cybersecurity.</li>
+</ul>
+<p>The next step is to bring multiple independent filtering policies together within a single engine.</p>
+<p>This is where the Multi-Policy Engine comes in.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="from-multiple-instances-to-a-single-engine">From multiple instances to a single engine<a href="https://openbld.net/blog/openbld-mpe-engine/#from-multiple-instances-to-a-single-engine" class="hash-link" aria-label="Direct link to From multiple instances to a single engine" title="Direct link to From multiple instances to a single engine" translate="no">​</a></h2>
+<p>Traditionally, independent DNS filtering policies may require separate DNS engine instances.</p>
+<p>Each instance maintains its own filtering rules, cache, configuration, and runtime resources.</p>
+<p>As the number of policies grows, this architecture becomes more complex to maintain.</p>
+<p>MPE introduces a different approach:</p>
+<ul>
+<li class="">One DNS engine.</li>
+<li class="">Multiple independent filtering policies.</li>
+<li class="">Isolated policy contexts.</li>
+<li class="">Shared DNS infrastructure.</li>
+</ul>
+<p>Instead of deploying a separate zBLD process for every filtering profile, multiple policies can coexist within a single process.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="sni-based-policy-routing">SNI-based policy routing<a href="https://openbld.net/blog/openbld-mpe-engine/#sni-based-policy-routing" class="hash-link" aria-label="Direct link to SNI-based policy routing" title="Direct link to SNI-based policy routing" translate="no">​</a></h2>
+<p>MPE uses TLS Server Name Indication (SNI) to associate encrypted DNS traffic with the corresponding policy.</p>
+<p>Different DNS endpoints can therefore be served by the same zBLD instance while applying different filtering rules.</p>
+<p>This architecture supports:</p>
+<ul>
+<li class="">DNS over HTTPS (DoH).</li>
+<li class="">DNS over TLS (DoT).</li>
+</ul>
+<p>The policy router determines the appropriate filtering context for incoming requests.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="extend-and-replace">Extend and Replace<a href="https://openbld.net/blog/openbld-mpe-engine/#extend-and-replace" class="hash-link" aria-label="Direct link to Extend and Replace" title="Direct link to Extend and Replace" translate="no">​</a></h2>
+<p>Not every DNS filtering policy needs to operate in the same way.</p>
+<p>MPE introduces two policy modes:</p>
+<table><thead><tr><th>Mode</th><th>Description</th></tr></thead><tbody><tr><td>Extend</td><td>Extends the base filtering policy with additional policy-specific rules.</td></tr><tr><td>Replace</td><td>Uses an independent filtering policy instead of the base filtering policy.</td></tr></tbody></table>
+<p>The Extend mode allows policies to build upon existing filtering rules.</p>
+<p>The Replace mode enables alternative filtering configurations with independent rule sets.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="policy-and-cache-isolation">Policy and cache isolation<a href="https://openbld.net/blog/openbld-mpe-engine/#policy-and-cache-isolation" class="hash-link" aria-label="Direct link to Policy and cache isolation" title="Direct link to Policy and cache isolation" translate="no">​</a></h2>
+<p>Running multiple policies within a shared process introduces an important architectural requirement: policy isolation.</p>
+<p>A filtering decision made under one policy must not unintentionally affect another policy.</p>
+<p>MPE addresses this through policy-specific rule contexts and isolated cache namespaces.</p>
+<p>This allows different policies to produce different filtering results for the same domain while sharing the underlying DNS engine.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="atomic-ruleset-updates">Atomic RuleSet updates<a href="https://openbld.net/blog/openbld-mpe-engine/#atomic-ruleset-updates" class="hash-link" aria-label="Direct link to Atomic RuleSet updates" title="Direct link to Atomic RuleSet updates" translate="no">​</a></h2>
+<p>MPE builds upon the existing atomic RuleSet architecture of zBLD.</p>
+<p>Filtering rules are organized into immutable snapshots that can be replaced atomically.</p>
+<p>New rules can be prepared in the background while DNS traffic continues to use the active snapshot.</p>
+<p>Once the replacement is ready, it can be published without restarting the DNS engine.</p>
+<p>This architecture supports dynamic policy management and Hot-Reload of filtering lists.</p>
+<p>Read more about the underlying technology:</p>
+<p><a class="" href="https://openbld.net/blog/openbld-atomic-hot-swap/">Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="experimental-policies">Experimental policies<a href="https://openbld.net/blog/openbld-mpe-engine/#experimental-policies" class="hash-link" aria-label="Direct link to Experimental policies" title="Direct link to Experimental policies" translate="no">​</a></h2>
+<p>The initial pre-production environment includes several filtering configurations.</p>
+<table><thead><tr><th>Policy</th><th>Mode</th></tr></thead><tbody><tr><td>RIC</td><td>Extend</td></tr><tr><td>HaGeZi</td><td>Replace</td></tr><tr><td>OISD</td><td>Replace</td></tr></tbody></table>
+<p>These policies are being evaluated within the same zBLD engine.</p>
+<p>The architecture is also designed to provide a foundation for additional system policies and individual user policies.</p>
+<p>HaGeZi and OISD are independent filtering projects maintained by their respective authors.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="infrastructure-consolidation">Infrastructure consolidation<a href="https://openbld.net/blog/openbld-mpe-engine/#infrastructure-consolidation" class="hash-link" aria-label="Direct link to Infrastructure consolidation" title="Direct link to Infrastructure consolidation" translate="no">​</a></h2>
+<p>One of the main engineering objectives of MPE is infrastructure consolidation.</p>
+<p>Moving from multiple independent DNS engine instances to a shared process is expected to provide several operational benefits:</p>
+<ul>
+<li class="">Reduced duplication of runtime resources.</li>
+<li class="">More efficient memory utilization.</li>
+<li class="">Fewer service instances.</li>
+<li class="">Simplified deployment and maintenance.</li>
+<li class="">More flexible policy management.</li>
+</ul>
+<p>However, actual resource savings and performance improvements must be measured under real production traffic.</p>
+<p>The upcoming migration will provide an opportunity to evaluate these results.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="pre-production-validation">Pre-production validation<a href="https://openbld.net/blog/openbld-mpe-engine/#pre-production-validation" class="hash-link" aria-label="Direct link to Pre-production validation" title="Direct link to Pre-production validation" translate="no">​</a></h2>
+<p>The initial pre-production testing phase has been completed successfully.</p>
+<p>The following areas have been validated:</p>
+<ul>
+<li class="">SNI-based endpoint routing.</li>
+<li class="">Extend and Replace policy modes.</li>
+<li class="">Policy isolation.</li>
+<li class="">Cache namespace isolation.</li>
+<li class="">Dynamic rule updates.</li>
+<li class="">Local and remote filtering lists.</li>
+<li class="">Hot-Reload without restarting the DNS engine.</li>
+</ul>
+<p>The next step is production migration and evaluation under real-world DNS traffic.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="beyond-public-dns-profiles">Beyond public DNS profiles<a href="https://openbld.net/blog/openbld-mpe-engine/#beyond-public-dns-profiles" class="hash-link" aria-label="Direct link to Beyond public DNS profiles" title="Direct link to Beyond public DNS profiles" translate="no">​</a></h2>
+<p>MPE is not limited to the current public DNS filtering profiles of OpenBLD.net.</p>
+<p>The architecture provides a foundation for further development in several areas:</p>
+<ul>
+<li class="">Additional public DNS profiles.</li>
+<li class="">Individual DNS filtering policies.</li>
+<li class="">Corporate DNS security.</li>
+<li class="">Policy-specific analytics.</li>
+<li class="">Multi-tenant DNS security environments.</li>
+</ul>
+<p>These capabilities represent future development directions rather than a claim that all of them are already publicly available.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="whats-next">What's next?<a href="https://openbld.net/blog/openbld-mpe-engine/#whats-next" class="hash-link" aria-label="Direct link to What's next?" title="Direct link to What's next?" translate="no">​</a></h2>
+<p>Production migration is scheduled for the week of December 21, 2026.</p>
+<p>Following the migration, the focus will be on:</p>
+<ul>
+<li class="">Infrastructure stability.</li>
+<li class="">DNS processing latency.</li>
+<li class="">Memory and CPU utilization.</li>
+<li class="">Policy isolation under production traffic.</li>
+<li class="">Operational reliability.</li>
+</ul>
+<p>The results will help determine the next stages of MPE development.</p>
+<p>If you experience any issues during or after the migration, please feel free to reach out.</p>
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="technology-details">Technology details<a href="https://openbld.net/blog/openbld-mpe-engine/#technology-details" class="hash-link" aria-label="Direct link to Technology details" title="Direct link to Technology details" translate="no">​</a></h2>
+<p>MPE is currently documented in the Experiments section of OpenBLD.net:</p>
+<p><a class="" href="https://openbld.net/docs/category/experiments/">OpenBLD.net — Experiments</a></p>
+<hr>
+<p><strong>One DNS Engine. Multiple Independent Policies. Shared Infrastructure.</strong></p>
+<p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content>
+        <author>
+            <name>Yevgeniy Goncharov</name>
+            <uri>https://github.com/m0zgen</uri>
+        </author>
+        <category label="openbld" term="openbld"/>
+        <category label="zbld" term="zbld"/>
+        <category label="mpe" term="mpe"/>
+        <category label="dns" term="dns"/>
+        <category label="updates" term="updates"/>
+        <category label="cybersecurity" term="cybersecurity"/>
+        <category label="2026" term="2026"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[↗ D2: Diagrams as Code - Creating Architecture Diagrams from the Terminal]]></title>
         <id>https://openbld.net/blog/d2-diagrams-as-code/</id>
@@ -136,141 +272,6 @@
         <category label="2026" term="2026"/>
     </entry>
     <entry>
-        <title type="html"><![CDATA[🚀 OpenBLD.net: One DNS Engine — Multiple Independent Policies]]></title>
-        <id>https://openbld.net/blog/openbld-mpe-engine/</id>
-        <link href="https://openbld.net/blog/openbld-mpe-engine/"/>
-        <updated>2026-12-17T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Introducing the zBLD Multi-Policy Engine (MPE), a new DNS security architecture with independent filtering policies, isolated caches, atomic rule updates, and shared infrastructure.]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="zBLD Multi-Policy Engine Architecture" src="https://openbld.net/assets/images/openbld-mpe-0852eed8bf3099127d0437c90d442b47.webp" width="688" height="401" class="img_tFOa"></p>
-<p>Introducing <strong>zBLD MPE (Multi-Policy Engine)</strong> — the next architectural milestone of OpenBLD.net.</p>
-<p>Independent filtering policies, isolated caches, atomic rule updates, and shared DNS infrastructure — all within a single DNS engine.</p>
-<p>Pre-production tests have passed successfully. Production migration is scheduled for next week.</p>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="the-evolution-of-zbld">The evolution of zBLD<a href="https://openbld.net/blog/openbld-mpe-engine/#the-evolution-of-zbld" class="hash-link" aria-label="Direct link to The evolution of zBLD" title="Direct link to The evolution of zBLD" translate="no">​</a></h2>
-<p>Over the past few years, zBLD, the DNS security engine behind OpenBLD.net and the DoNS enterprise platform, has evolved significantly.</p>
-<p>Its development has focused on several fundamental areas:</p>
-<ul>
-<li class="">High-performance DNS processing.</li>
-<li class="">Efficient domain filtering.</li>
-<li class="">Dynamic rule management.</li>
-<li class="">Atomic RuleSet updates.</li>
-<li class="">Infrastructure reliability.</li>
-<li class="">Preventive cybersecurity.</li>
-</ul>
-<p>The next step is to bring multiple independent filtering policies together within a single engine.</p>
-<p>This is where the Multi-Policy Engine comes in.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="from-multiple-instances-to-a-single-engine">From multiple instances to a single engine<a href="https://openbld.net/blog/openbld-mpe-engine/#from-multiple-instances-to-a-single-engine" class="hash-link" aria-label="Direct link to From multiple instances to a single engine" title="Direct link to From multiple instances to a single engine" translate="no">​</a></h2>
-<p>Traditionally, independent DNS filtering policies may require separate DNS engine instances.</p>
-<p>Each instance maintains its own filtering rules, cache, configuration, and runtime resources.</p>
-<p>As the number of policies grows, this architecture becomes more complex to maintain.</p>
-<p>MPE introduces a different approach:</p>
-<ul>
-<li class="">One DNS engine.</li>
-<li class="">Multiple independent filtering policies.</li>
-<li class="">Isolated policy contexts.</li>
-<li class="">Shared DNS infrastructure.</li>
-</ul>
-<p>Instead of deploying a separate zBLD process for every filtering profile, multiple policies can coexist within a single process.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="sni-based-policy-routing">SNI-based policy routing<a href="https://openbld.net/blog/openbld-mpe-engine/#sni-based-policy-routing" class="hash-link" aria-label="Direct link to SNI-based policy routing" title="Direct link to SNI-based policy routing" translate="no">​</a></h2>
-<p>MPE uses TLS Server Name Indication (SNI) to associate encrypted DNS traffic with the corresponding policy.</p>
-<p>Different DNS endpoints can therefore be served by the same zBLD instance while applying different filtering rules.</p>
-<p>This architecture supports:</p>
-<ul>
-<li class="">DNS over HTTPS (DoH).</li>
-<li class="">DNS over TLS (DoT).</li>
-</ul>
-<p>The policy router determines the appropriate filtering context for incoming requests.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="extend-and-replace">Extend and Replace<a href="https://openbld.net/blog/openbld-mpe-engine/#extend-and-replace" class="hash-link" aria-label="Direct link to Extend and Replace" title="Direct link to Extend and Replace" translate="no">​</a></h2>
-<p>Not every DNS filtering policy needs to operate in the same way.</p>
-<p>MPE introduces two policy modes:</p>
-<table><thead><tr><th>Mode</th><th>Description</th></tr></thead><tbody><tr><td>Extend</td><td>Extends the base filtering policy with additional policy-specific rules.</td></tr><tr><td>Replace</td><td>Uses an independent filtering policy instead of the base filtering policy.</td></tr></tbody></table>
-<p>The Extend mode allows policies to build upon existing filtering rules.</p>
-<p>The Replace mode enables alternative filtering configurations with independent rule sets.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="policy-and-cache-isolation">Policy and cache isolation<a href="https://openbld.net/blog/openbld-mpe-engine/#policy-and-cache-isolation" class="hash-link" aria-label="Direct link to Policy and cache isolation" title="Direct link to Policy and cache isolation" translate="no">​</a></h2>
-<p>Running multiple policies within a shared process introduces an important architectural requirement: policy isolation.</p>
-<p>A filtering decision made under one policy must not unintentionally affect another policy.</p>
-<p>MPE addresses this through policy-specific rule contexts and isolated cache namespaces.</p>
-<p>This allows different policies to produce different filtering results for the same domain while sharing the underlying DNS engine.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="atomic-ruleset-updates">Atomic RuleSet updates<a href="https://openbld.net/blog/openbld-mpe-engine/#atomic-ruleset-updates" class="hash-link" aria-label="Direct link to Atomic RuleSet updates" title="Direct link to Atomic RuleSet updates" translate="no">​</a></h2>
-<p>MPE builds upon the existing atomic RuleSet architecture of zBLD.</p>
-<p>Filtering rules are organized into immutable snapshots that can be replaced atomically.</p>
-<p>New rules can be prepared in the background while DNS traffic continues to use the active snapshot.</p>
-<p>Once the replacement is ready, it can be published without restarting the DNS engine.</p>
-<p>This architecture supports dynamic policy management and Hot-Reload of filtering lists.</p>
-<p>Read more about the underlying technology:</p>
-<p><a class="" href="https://openbld.net/blog/openbld-atomic-hot-swap/">Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly</a></p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="experimental-policies">Experimental policies<a href="https://openbld.net/blog/openbld-mpe-engine/#experimental-policies" class="hash-link" aria-label="Direct link to Experimental policies" title="Direct link to Experimental policies" translate="no">​</a></h2>
-<p>The initial pre-production environment includes several filtering configurations.</p>
-<table><thead><tr><th>Policy</th><th>Mode</th></tr></thead><tbody><tr><td>RIC</td><td>Extend</td></tr><tr><td>HaGeZi</td><td>Replace</td></tr><tr><td>OISD</td><td>Replace</td></tr></tbody></table>
-<p>These policies are being evaluated within the same zBLD engine.</p>
-<p>The architecture is also designed to provide a foundation for additional system policies and individual user policies.</p>
-<p>HaGeZi and OISD are independent filtering projects maintained by their respective authors.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="infrastructure-consolidation">Infrastructure consolidation<a href="https://openbld.net/blog/openbld-mpe-engine/#infrastructure-consolidation" class="hash-link" aria-label="Direct link to Infrastructure consolidation" title="Direct link to Infrastructure consolidation" translate="no">​</a></h2>
-<p>One of the main engineering objectives of MPE is infrastructure consolidation.</p>
-<p>Moving from multiple independent DNS engine instances to a shared process is expected to provide several operational benefits:</p>
-<ul>
-<li class="">Reduced duplication of runtime resources.</li>
-<li class="">More efficient memory utilization.</li>
-<li class="">Fewer service instances.</li>
-<li class="">Simplified deployment and maintenance.</li>
-<li class="">More flexible policy management.</li>
-</ul>
-<p>However, actual resource savings and performance improvements must be measured under real production traffic.</p>
-<p>The upcoming migration will provide an opportunity to evaluate these results.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="pre-production-validation">Pre-production validation<a href="https://openbld.net/blog/openbld-mpe-engine/#pre-production-validation" class="hash-link" aria-label="Direct link to Pre-production validation" title="Direct link to Pre-production validation" translate="no">​</a></h2>
-<p>The initial pre-production testing phase has been completed successfully.</p>
-<p>The following areas have been validated:</p>
-<ul>
-<li class="">SNI-based endpoint routing.</li>
-<li class="">Extend and Replace policy modes.</li>
-<li class="">Policy isolation.</li>
-<li class="">Cache namespace isolation.</li>
-<li class="">Dynamic rule updates.</li>
-<li class="">Local and remote filtering lists.</li>
-<li class="">Hot-Reload without restarting the DNS engine.</li>
-</ul>
-<p>The next step is production migration and evaluation under real-world DNS traffic.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="beyond-public-dns-profiles">Beyond public DNS profiles<a href="https://openbld.net/blog/openbld-mpe-engine/#beyond-public-dns-profiles" class="hash-link" aria-label="Direct link to Beyond public DNS profiles" title="Direct link to Beyond public DNS profiles" translate="no">​</a></h2>
-<p>MPE is not limited to the current public DNS filtering profiles of OpenBLD.net.</p>
-<p>The architecture provides a foundation for further development in several areas:</p>
-<ul>
-<li class="">Additional public DNS profiles.</li>
-<li class="">Individual DNS filtering policies.</li>
-<li class="">Corporate DNS security.</li>
-<li class="">Policy-specific analytics.</li>
-<li class="">Multi-tenant DNS security environments.</li>
-</ul>
-<p>These capabilities represent future development directions rather than a claim that all of them are already publicly available.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="whats-next">What's next?<a href="https://openbld.net/blog/openbld-mpe-engine/#whats-next" class="hash-link" aria-label="Direct link to What's next?" title="Direct link to What's next?" translate="no">​</a></h2>
-<p>Production migration is scheduled for the week of December 21, 2026.</p>
-<p>Following the migration, the focus will be on:</p>
-<ul>
-<li class="">Infrastructure stability.</li>
-<li class="">DNS processing latency.</li>
-<li class="">Memory and CPU utilization.</li>
-<li class="">Policy isolation under production traffic.</li>
-<li class="">Operational reliability.</li>
-</ul>
-<p>The results will help determine the next stages of MPE development.</p>
-<p>If you experience any issues during or after the migration, please feel free to reach out.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="technology-details">Technology details<a href="https://openbld.net/blog/openbld-mpe-engine/#technology-details" class="hash-link" aria-label="Direct link to Technology details" title="Direct link to Technology details" translate="no">​</a></h2>
-<p>MPE is currently documented in the Experiments section of OpenBLD.net:</p>
-<p><a href="https://openbld.net/docs/category/experiments/" target="_blank" rel="noopener noreferrer" class="">OpenBLD.net — Experiments</a></p>
-<hr>
-<p><strong>One DNS Engine. Multiple Independent Policies. Shared Infrastructure.</strong></p>
-<p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content>
-        <author>
-            <name>Yevgeniy Goncharov</name>
-            <uri>https://github.com/m0zgen</uri>
-        </author>
-        <category label="openbld" term="openbld"/>
-        <category label="zbld" term="zbld"/>
-        <category label="mpe" term="mpe"/>
-        <category label="dns" term="dns"/>
-        <category label="cybersecurity" term="cybersecurity"/>
-        <category label="2026" term="2026"/>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[🚀 Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly]]></title>
         <id>https://openbld.net/blog/openbld-atomic-hot-swap/</id>
         <link href="https://openbld.net/blog/openbld-atomic-hot-swap/"/>
@@ -301,6 +302,7 @@
         <category label="openbld" term="openbld"/>
         <category label="zbld" term="zbld"/>
         <category label="dns" term="dns"/>
+        <category label="updates" term="updates"/>
         <category label="2026" term="2026"/>
     </entry>
     <entry>
