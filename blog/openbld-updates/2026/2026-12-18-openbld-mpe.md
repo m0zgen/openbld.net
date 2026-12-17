@@ -1,10 +1,10 @@
 ---
 slug: openbld-mpe-engine
-title: "🚀 OpenBLD.net: One DNS Engine — Multiple Independent Policies"
-date: 2026-12-17
+title: "🚀 OpenBLD.net: One DNS Engine - Multiple Independent Policies"
+date: 2026-12-18
 authors: [sysadminkz]
 keywords: [openbld, zbld, mpe, dns, doh, dot, cybersecurity, multi-policy-engine]
-tags: [openbld, zbld, mpe, dns, cybersecurity, 2026]
+tags: [openbld, zbld, mpe, dns, updates, cybersecurity, 2026]
 description: "Introducing the zBLD Multi-Policy Engine (MPE), a new DNS security architecture with independent filtering policies, isolated caches, atomic rule updates, and shared infrastructure."
 image: images/openbld-mpe.webp
 ---
@@ -189,7 +189,7 @@ If you experience any issues during or after the migration, please feel free to 
 
 MPE is currently documented in the Experiments section of OpenBLD.net:
 
-[OpenBLD.net — Experiments](https://openbld.net/docs/category/experiments/)
+[OpenBLD.net — Experiments](/docs/category/experiments/)
 
 ---
 

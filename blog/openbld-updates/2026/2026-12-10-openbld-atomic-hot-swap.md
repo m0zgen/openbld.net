@@ -4,7 +4,7 @@ title: "🚀 Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly"
 date: 2026-12-10
 authors: [sysadminkz]
 keywords: [openbld, zbld, dns]
-tags: [openbld, zbld, dns, 2026]
+tags: [openbld, zbld, dns, updates, 2026]
 description: "How zBLD updates DNS allowlists and blocklists under live traffic using immutable rule snapshots."
 image: images/openbld-atomic-hot-swap.webp
 ---
