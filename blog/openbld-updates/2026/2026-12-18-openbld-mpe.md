@@ -105,7 +105,7 @@ This architecture supports dynamic policy management and Hot-Reload of filtering
 
 Read more about the underlying technology:
 
-[Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly](/blog/openbld-atomic-hot-swap)
+* [Atomic Hot Swap in zBLD: Updating Millions of Domains on the Fly](/blog/openbld-atomic-hot-swap)
 
 ## Experimental policies
 
@@ -189,7 +189,7 @@ If you experience any issues during or after the migration, please feel free to 
 
 MPE is currently documented in the Experiments section of OpenBLD.net:
 
-[OpenBLD.net — Experiments](/docs/category/experiments/)
+* [OpenBLD.net - Experiments](/docs/category/experiments/)
 
 ---
 

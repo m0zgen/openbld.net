@@ -293,7 +293,7 @@ The diagram source can evolve together with the architecture without requiring m
 
 Learn more about the experiment:
 
-https://openbld.net/docs/category/experiments/
+* [OpenBLD.net - Experiments](/docs/category/experiments/)
 
 ## Keeping architecture in Git
 
