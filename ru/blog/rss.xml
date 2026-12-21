@@ -4,10 +4,35 @@
         <title>OpenBLD.net Blog</title>
         <link>https://openbld.net/ru/blog/</link>
         <description>OpenBLD.net news, DNS security notes, infrastructure updates, and real-world threat insights.</description>
-        <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[⚙️ OpenBLD.net - Infrastructure Maintenance]]></title>
+            <link>https://openbld.net/ru/blog/openbld-mpe-migration-20266/</link>
+            <guid>https://openbld.net/ru/blog/openbld-mpe-migration-20266/</guid>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Migrating the OpenBLD.net DNS infrastructure to the new Multi-Policy Engine (MPE)]]></description>
+            <content:encoded><![CDATA[<p><img decoding="async" loading="lazy" alt="zBLD Multi-Policy Engine Architecture" src="https://openbld.net/ru/assets/images/openbld-mpe-migration-in-progress-97f2285550c2c654d49be9dba3189871.webp" width="1250" height="680" class="img_tFOa"></p>
+<p>I’m currently migrating the OpenBLD.net DNS infrastructure to the new Multi-Policy Engine (MPE).</p>
+<p>As part of this transition, I’m consolidating servers and gradually decommissioning legacy RIC servers. The RIC filtering profile will remain available on the shared infrastructure.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="the-migration-of-zbld">The migration of zBLD<a href="https://openbld.net/ru/blog/openbld-mpe-migration-20266/#the-migration-of-zbld" class="hash-link" aria-label="Прямая ссылка на The migration of zBLD" title="Прямая ссылка на The migration of zBLD" translate="no">​</a></h2>
+<p>RIC, OISD and HaGeZi filtering profiles will remain available on the new shared infrastructure.</p>
+<p>This upgrade will improve resource efficiency and simplify future development.</p>
+<p>Brief DNS interruptions may occur during the migration.</p>
+<p>Thank you for your patience and continued support! 💙</p>
+<hr>
+<p><a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">Learn more about OpenBLD.net</a></p>]]></content:encoded>
+            <category>openbld</category>
+            <category>zbld</category>
+            <category>mpe</category>
+            <category>dns</category>
+            <category>updates</category>
+            <category>migration</category>
+            <category>2026</category>
+        </item>
         <item>
             <title><![CDATA[🚀 OpenBLD.net: One DNS Engine - Multiple Independent Policies]]></title>
             <link>https://openbld.net/ru/blog/openbld-mpe-engine/</link>
@@ -336,32 +361,6 @@
             <category>ansible</category>
             <category>vault</category>
             <category>automation</category>
-            <category>cybersecurity</category>
-        </item>
-        <item>
-            <title><![CDATA[⚡ OpenBLD.net: Accelerating the DNS Path]]></title>
-            <link>https://openbld.net/ru/blog/accelerating-the-dns-path/</link>
-            <guid>https://openbld.net/ru/blog/accelerating-the-dns-path/</guid>
-            <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[Reworking the core routing and filtering engine of OpenBLD for zero-allocation domain wildcard matching, multi-fold faster AWS Route 53 detection, and lower CPU overhead.]]></description>
-            <content:encoded><![CDATA[<p><img decoding="async" loading="lazy" alt="OpenBLD.net: Accelerating the DNS Path ⚡️" src="https://openbld.net/ru/assets/images/openbld-fast-wildcard-dns-processing-update-a6bf72b2ebe5c9ed56e7746368be902b.webp" width="1250" height="680" class="img_tFOa"></p>
-<p>Over the past few months, I have significantly reworked the core routing and filtering engine of <strong>OpenBLD.net</strong>. My primary focus is minimizing processing latency for every single DNS query.</p>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="whats-new">What's New<a href="https://openbld.net/ru/blog/accelerating-the-dns-path/#whats-new" class="hash-link" aria-label="Прямая ссылка на What's New" title="Прямая ссылка на What's New" translate="no">​</a></h2>
-<ul>
-<li class="">⚡️ <strong>New domain wildcard matching engine</strong> - fast domain hierarchy matching without unnecessary memory allocations. A unified mechanism now powers three key components: <strong>Lua routing</strong>, <strong>allowlists</strong>, and <strong>blocklists</strong>.</li>
-<li class="">⚡️ <strong>Multi-fold faster AWS Route 53 matching</strong> - a dedicated mechanism optimized for recognizing AWS DNS infrastructure domains several times faster.</li>
-<li class="">⚡️ <strong>Reduced CPU utilization</strong> - resource-intensive regular expressions have been replaced with efficient algorithms wherever direct domain structure matching is sufficient.</li>
-</ul>
-<p>Less computation. Lower latency. Better performance.</p>
-<h2 class="anchor anchorTargetStickyNavbar_m4Qy" id="whats-next">What's Next<a href="https://openbld.net/ru/blog/accelerating-the-dns-path/#whats-next" class="hash-link" aria-label="Прямая ссылка на What's Next" title="Прямая ссылка на What's Next" translate="no">​</a></h2>
-<p>These optimizations lay the foundation for a <strong>major OpenBLD upgrade</strong> scheduled to roll out over the coming weeks.</p>
-<p>Stay up to speed with <a href="https://openbld.net/" target="_blank" rel="noopener noreferrer" class="">OpenBLD.net</a>! 🚀</p>]]></content:encoded>
-            <category>openbld</category>
-            <category>dns</category>
-            <category>performance</category>
-            <category>golang</category>
-            <category>engineering</category>
             <category>cybersecurity</category>
         </item>
     </channel>
