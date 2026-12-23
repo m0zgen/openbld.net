@@ -96,6 +96,13 @@ const servers = [
         "left": "447"
     },
     {
+        "name": "NoctHost (Netherlands)",
+        "url": "https://nocthost.com/",
+        "id": "nocthost_netherlands_1",
+        "top": "168",
+        "left": "450"
+    },
+    {
         "name": "Alphavps.com (Bulgaria)",
         "url": "https://alphavps.com/",
         "id": "bulgaria",
