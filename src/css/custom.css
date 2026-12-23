@@ -80,6 +80,10 @@ img.imagessmaller.logo-bg-white {
   background: white;
 }
 
+img.imagessmaller.logo-bg-brown {
+  background: #0A0A0B;
+}
+
 /*Users Cloud*/
 ul.cloud {
   list-style: none;
