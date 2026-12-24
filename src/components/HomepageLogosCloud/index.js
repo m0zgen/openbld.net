@@ -25,7 +25,7 @@ const logos = [
         { name: "EDK Group", url: "https://www.edk-it.com/", src: '/img/logos/edk-it-logo.png', style: "logo-bg-white"},
         { name: "IP Geolocation by DB-IP", url: "https://db-ip.com/", src: '/img/logos/db-ip-logo.png', style: "logo-bg-white"},
         { name: "QOSI.kz", url: "https://qosi.kz/", src: '/img/logos/qosi-logo.webp', style: ""},
-        { name: "NoctHost", url: "https://nocthost.com/", src: '/img/logos/nocthost-logo.webp', style: "logo-bg-brown"},
+        { name: "NoctHost", url: "https://nocthost.com/", src: '/img/logos/nocthost-logo-v2.webp', style: "logo-bg-brown"},
         { name: "RTEAM.kz", url: "https://rteam.kz/", src: '/img/logos/rteam-logo.webp', style: ""},
 
         // { name: "REGXA.com", url: "https://regxa.com/", src: '/img/logos/regxa.com-logo.png', style: "logo-bg-white"},
